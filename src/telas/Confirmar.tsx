@@ -23,6 +23,7 @@ export function Confirmar({ caso, mudar, ocupado, ocupar }: Propriedades & {
     mostrarPix(await copiar(CHAVE_PIX) ? 'Chave de teste copiada.' : 'Selecione a chave para copiar.')
   }
   async function liberar() {
+    if (caso.texto) return mudar({ etapa: 'pronto' })
     // MOCK: a liberação não consulta o banco.
     contar('já paguei')
     avisar('')
@@ -44,12 +45,12 @@ export function Confirmar({ caso, mudar, ocupado, ocupar }: Propriedades & {
           <label key={chave}>{campos[chave]}
             <input value={dados[chave]} maxLength={chave === 'cpf' ? 14 : 240}
               inputMode={chave === 'cpf' ? 'numeric' : 'text'} autoComplete="off"
-              onChange={e => mudar({ dados: { ...dados, [chave]: e.target.value } })} />
+              onChange={e => mudar({ texto: '', dados: { ...dados, [chave]: e.target.value } })} />
           </label>
         )}
         <label>Quer explicar algo ao INSS com suas palavras? <span className="nota">(opcional)</span>
           <textarea rows={3} maxLength={1500} value={dados.explicacao}
-            onChange={e => mudar({ dados: { ...dados, explicacao: e.target.value } })} />
+            onChange={e => mudar({ texto: '', dados: { ...dados, explicacao: e.target.value } })} />
         </label>
       </fieldset>
       <section className="pagamento">
@@ -69,9 +70,10 @@ export function Confirmar({ caso, mudar, ocupado, ocupar }: Propriedades & {
       </section>
     </div>
     <div className="acoes">
+      {!caso.texto && <p className="resumo-preco">{PRECO} · Pagamento simulado</p>}
       {erro && <p role="alert">{erro}</p>}
       <button className="botao" disabled={ocupado} onClick={liberar}>
-        {ocupado ? 'Preparando seu documento…' : erro ? 'Tentar de novo' : 'Já paguei, liberar documento'}<ArrowRight />
+        {caso.texto ? 'Ver meu documento' : ocupado ? 'Preparando seu documento…' : erro ? 'Tentar de novo' : 'Já paguei, liberar documento'}<ArrowRight />
       </button>
     </div>
   </main>

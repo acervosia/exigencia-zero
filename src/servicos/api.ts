@@ -4,10 +4,16 @@ import { analise, redacao, type Caso } from '../dados/modelos'
 import { preparar } from './arquivos'
 
 async function chamar<T>(rota: string, corpo: unknown, esquema: z.ZodType<T>, simular: () => T) {
-  // MOCK: Vite local e prévia estática não têm funções. Não transmitir dados em demonstrações locais.
-  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
-  if (local && location.port !== '3000') return { resultado: simular(), simulado: true }
+  let ativo = false
   try {
+    const consulta = await fetch('/api/' + rota, {
+      method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(8000),
+    })
+    const modo = consulta.headers.get('X-Modo')
+    // MOCK: sem chave, a carta e os dados digitados ficam no aparelho.
+    if (modo === 'exemplo') return { resultado: simular(), simulado: true }
+    if (modo !== 'analise') throw Error()
+    ativo = true
     const resposta = await fetch('/api/' + rota, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(corpo), signal: AbortSignal.timeout(60000),
@@ -16,7 +22,7 @@ async function chamar<T>(rota: string, corpo: unknown, esquema: z.ZodType<T>, si
     return z.object({ resultado: esquema, simulado: z.boolean() }).parse(await resposta.json())
   } catch {
     // MOCK: sem a função durante o desenvolvimento.
-    if (import.meta.env.DEV) return { resultado: simular(), simulado: true }
+    if (!ativo && (import.meta.env.DEV || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname))) return { resultado: simular(), simulado: true }
     throw Error('Não foi possível concluir agora. Confira sua conexão e tente de novo.')
   }
 }

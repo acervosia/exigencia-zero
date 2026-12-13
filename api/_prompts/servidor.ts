@@ -29,6 +29,11 @@ export function funcao<T>(esquema: z.ZodType<T>, executar: (dados: T, simular: b
   return async (req: Entrada, res: ServerResponse) => {
     res.setHeader('Cache-Control', 'no-store')
     res.setHeader('Content-Type', 'application/json')
+    // Consultar o modo antes de transmitir qualquer arquivo.
+    if (req.method === 'HEAD') {
+      res.setHeader('X-Modo', process.env.AI_API_KEY?.trim() ? 'analise' : 'exemplo')
+      return res.writeHead(204).end()
+    }
     if (req.method !== 'POST') return res.writeHead(405).end('{}')
     if (req.headers['content-type']?.split(';')[0] !== 'application/json') return res.writeHead(415).end('{}')
     const entrada = esquema.safeParse(req.body)

@@ -28,6 +28,7 @@ export function minuta({ carta, dados: d, marcados }: Pedido) {
   const linhas = anexos.map((item, i) => (i + 1) + '. ' + item)
   return [
     recurso ? 'RECURSO ORDINÁRIO' : 'RESPOSTA À EXIGÊNCIA',
+    'EXEMPLO FICTÍCIO — NÃO PROTOCOLAR',
     recurso ? 'À Junta de Recursos do CRPS' : 'Ao Instituto Nacional do Seguro Social',
     'Nome: ' + (d.nome || '[preencher: nome]') + '\nCPF: ' + (d.cpf || '[preencher: CPF]') +
     '\nRequerimento: ' + (d.numeroRequerimento || '[preencher: protocolo]') +

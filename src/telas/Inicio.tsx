@@ -36,7 +36,7 @@ export function Inicio({ enviar, escolher }: { enviar: (arquivos?: File[]) => vo
             onChange={e => { if (e.target.files?.length) enviar(Array.from(e.target.files)) }} />
         </label>)}
       </div>
-      <p className="nota mt-4">A análise usa IA quando disponível. Sem ela, você verá um exemplo.
+      <p className="nota mt-4">Com IA ativa, a carta é enviada à OpenAI. Sem IA, você verá um exemplo.
         O provedor pode reter dados por segurança. O resultado fica neste aparelho.</p>
       <p className="nota mt-2">O documento final custa {PRECO}. O pagamento é simulado.</p>
     </Janela>}

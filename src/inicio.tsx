@@ -54,14 +54,14 @@ function Aplicativo() {
     atualizar(anterior => anterior ? { ...anterior, ...campos } : null)
   }
   function voltar() {
-    if (etapa === 'pronto') mudar({ etapa: 'confirmar', texto: '' })
+    if (etapa === 'pronto') mudar({ etapa: 'confirmar' })
     else if (etapa === 'confirmar') mudar({ etapa: 'resultado' })
     else reiniciar()
   }
 
   return <>
     <div inert={ocupado}>
-      <Topo inicio={etapa === 'inicio'} voltar={voltar} reiniciar={() => reiniciar()} />
+      <Topo inicio={etapa === 'inicio'} resultado={etapa === 'resultado'} voltar={voltar} reiniciar={() => reiniciar()} />
     </div>
     {falha && <p role="alert" className="aviso">Não conseguimos acessar os dados salvos. Confira o armazenamento do navegador.</p>}
     {caso?.exemplo && <p className="aviso">Exemplo fictício. Não use estes dados para enviar ao INSS.</p>}

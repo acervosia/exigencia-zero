@@ -3,13 +3,13 @@ import { useState } from 'react'
 import { Janela } from './Janela'
 import { PRECO } from '../config'
 
-export function Topo({ inicio, voltar, reiniciar }: {
-  inicio: boolean, voltar: () => void, reiniciar: () => void
+export function Topo({ inicio, resultado, voltar, reiniciar }: {
+  inicio: boolean, resultado: boolean, voltar: () => void, reiniciar: () => void
 }) {
   const [aberto, abrir] = useState(false)
   return <header>
     <div className="largura flex items-center justify-between">
-      {inicio ? <div className="marca"><img src="/icone-192.png" alt="" width="36" height="36" />
+      {inicio || resultado ? <div className="marca"><img src="/icone-192.png" alt="" width="36" height="36" />
         Exigência Zero</div> :
         <button className="link" onClick={voltar}><ArrowLeft />Voltar</button>}
       <button className="link" onClick={() => abrir(true)}>

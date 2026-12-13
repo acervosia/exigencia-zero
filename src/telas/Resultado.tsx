@@ -25,7 +25,7 @@ export function Resultado({ caso, mudar }: Propriedades) {
           {carta.documentos.map((d, i) => {
             const tem = marcados.includes(i)
             return <button key={i} aria-pressed={tem} onClick={() => mudar({
-              marcados: tem ? marcados.filter(n => n !== i) : [...marcados, i],
+              texto: '', marcados: tem ? marcados.filter(n => n !== i) : [...marcados, i],
             })}>
               <span className="quadrado">{tem && <Check size={20} />}</span>
               <span>

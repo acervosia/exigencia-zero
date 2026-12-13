@@ -28,7 +28,7 @@ textarea { resize: vertical }
 .selecao input, .quadrado { width: 24px; height: 24px; flex: none; accent-color: var(--verde) }
 .lista:not(:empty), .previa { border: var(--linha); border-radius: var(--raio); background: white }
 .lista button { display: flex; gap: 12px; text-align: left; padding: 16px; width: 100%; border-radius: var(--raio) }
-.lista button + button { border-top: var(--linha) }
+.lista button + button { border-top: var(--linha); border-top-left-radius: 0; border-top-right-radius: 0 }
 .lista button:hover { background: #f3f8f5 }
 .quadrado { border: 2px solid var(--verde); border-radius: 7px; margin-top: 2px }
 [aria-pressed=true] .quadrado { background: var(--verde); color: white }
@@ -53,6 +53,7 @@ textarea { resize: vertical }
 .botoes button { flex-direction: column; gap: 4px; padding: 8px 2px; font-size: 16px }
 html { scroll-padding-bottom: 144px }
 @media (min-width: 820px) {
+  .resumo-preco { display: none }
   .interna { padding-top: 36px }
   .colunas { grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px) }
   .campos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px }
