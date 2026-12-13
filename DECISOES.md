@@ -7,3 +7,15 @@
 - Usar somente [acervosia/exigencia-zero](https://github.com/acervosia/exigencia-zero). O Git local já acessa a branch `main` pelo remoto `origin`. O repositório já é público.
 - Iniciar pelo Codex em Worktree a partir da `main` local para incluir a preparação sem alterar a pasta original durante a construção. Executar um MVP por vez para poupar memória.
 - A construção, os testes e a publicação estão previstos para a execução do prompt. Nenhuma integração foi ativada nesta etapa.
+
+## Execução do MVP
+
+- A Worktree partiu da main local preparada. Preservamos o briefing, o prompt e as cinco referências. A comparação por tela está em [ADAPTACAO.md](referencias/ADAPTACAO.md).
+- O celular tem uma coluna. O computador mostra dois blocos lado a lado. Os títulos internos têm 30 px e a abertura ganha destaque no computador. Ícones, envelope e textos são próprios.
+- Até cinco fotos comprimidas em sequência ou um PDF de 3 MB. Em base64 são cerca de 4 MB, com espaço para o restante do pedido.
+- A data da carta não comprova quando ela foi vista. Pedimos a data ao usuário. Se optar pela disponibilização no Meu INSS, somamos 5 dias e depois 30. O exemplo usa hoje. Sempre conferir no serviço oficial.
+- Usamos OpenAI pela API Responses com armazenamento de resposta desativado. Uma consulta sem arquivo verifica se há IA ativa. Sem chave, o exemplo roda no aparelho. Não há banco nem chaves no cliente.
+- A IA marca como incerta uma leitura abaixo de 0,5 de confiança. A interface pede nova foto. Só os itens marcados entram na minuta como anexos.
+- O caso fica no navegador, sem guardar os arquivos originais. O cache contém somente arquivos públicos do aplicativo. A liberação é demonstrativa e o compartilhamento pede confirmação.
+- O teste usa Chrome local com Playwright, inclusive sem conexão. O navegador embutido estava indisponível. Os prints aumentam a altura para enquadrar páginas longas sem mudar a largura. O arquivo de dependências é gerado pelo npm.
+- Para preservar a privacidade do autor da preparação local, os commits públicos mantêm a ordem e os arquivos, com identificação genérica do repositório e e-mail protegido. O GitHub mantém o histórico público anterior. A main local mantém os commits originais e avança por fast-forward. As árvores devem ser iguais, embora os identificadores sejam diferentes.

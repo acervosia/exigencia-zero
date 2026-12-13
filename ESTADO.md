@@ -1,23 +1,19 @@
 # Exigência Zero — estado
 
 ## Pronto
+- Cinco telas, foto/câmera/PDF, análise e redação no servidor com validação.
+- Prazo estimado, lista de documentos, revisão, cópia, PDF e links do WhatsApp e Meu INSS.
+- Aplicativo instalável, caso atual no aparelho, retomada sem internet e limpeza.
+- Build, 8 testes e fluxo no Chrome em 390 e 1280 px. Dez capturas em entrega/prints/.
+- Conferidos os caminhos de exigência, negativa, erros, nova tentativa e reabertura.
 
-- [Briefing](BRIEF.md), 5 imagens WebP preservados. Versão de origem `144df4e`.
-- [Plano](PLAN.md), [prompt para o Codex](PROMPT-CODEX.md), [mapa](MAPA.md) e [decisões](DECISOES.md) disponíveis.
-- Git local ligado a `acervosia/exigencia-zero` pelo remoto `origin`.
+## Simulações
+- `// MOCK:` CNIS e minuta sem chave, Pix, confirmação, número de atendimento e métricas.
 
-## Simulações previstas
-
-- `// MOCK:` IA sem chave, Pix, confirmação de pagamento e métricas. Ainda sem implementação.
-
-## Pendências
-
-- O desenvolvimento ainda não começou. Build, testes, capturas e publicação ficam para a execução do MVP.
+## Limites
+- Sem deploy, testes com chave real, instalação física no Android ou envio externo.
+- Sem cobrança e protocolo oficiais. Revisar privacidade, regras e limites antes do piloto.
+- Históricos local e público distintos por privacidade. Ver DECISOES.md antes de publicar alterações.
 
 ## Próxima tarefa
-
-No Codex, abra esta pasta em Worktree a partir da main local e envie a mensagem abaixo.
-
-```text
-$mvp Leia MAPA.md e ESTADO.md. Execute PROMPT-CODEX.md do Exigência Zero seguindo o PLAN.md já aprovado. Trabalhe só neste repositório.
-```
+- Testar com chave privada em ambiente protegido e cartas fictícias. Depois, seguir PROXIMOS-PASSOS.md.
