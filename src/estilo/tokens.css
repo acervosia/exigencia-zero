@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "@fontsource/atkinson-hyperlegible/latin-400.css";
+@import "@fontsource/atkinson-hyperlegible/latin-700.css";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible", sans-serif;
+  --color-papel: #f7f5f0;
+  --color-tinta: #1c1b19;
+  --color-musgo: #2f5d50;
+  --color-prazo: #b45309;
+  --color-vencido: #a32525;
+  --color-suave: #e3ede6;
+  --color-secundario: #545750;
+  --color-linha: #d8d8ce;
+  --radius-padrao: 16px;
+  --spacing-toque: 48px;
+}
+:root {
+  font: 18px/1.42 var(--font-sans);
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  --raio: 16px;
+  --verde: var(--color-musgo);
+  --linha: 1px solid var(--color-linha);
+  --cinza: var(--color-secundario);
+}
