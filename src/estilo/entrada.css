@@ -1,0 +1,58 @@
+.inicio { display: flex; flex-direction: column; min-height: calc(100svh - 73px) }
+.apresentacao {
+  margin: auto;
+  padding: 28px 0;
+  display: grid;
+  gap: 24px;
+  text-align: center;
+  align-items: center;
+}
+.carta { width: min(84%, 35svh, 350px); margin: auto }
+.apresentacao section { max-width: 480px }
+.apresentacao h1 span { color: var(--verde) }
+.apresentacao p { margin: 16px auto 28px; color: var(--cinza); text-wrap: pretty }
+.apresentacao .link { margin-top: 8px; text-decoration: underline; text-underline-offset: 4px }
+footer {
+  padding: 20px 0 24px;
+  border-top: var(--linha);
+  color: var(--cinza);
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+footer svg { color: var(--verde) }
+.leitura { min-height: calc(100svh - 88px); display: grid; place-items: center; text-align: center; padding: 32px 0 }
+.leitura section { max-width: 400px }
+.leitura h1 { margin: 28px 0 }
+.folha {
+  width: 112px;
+  height: 146px;
+  margin: auto;
+  padding: 28px 20px;
+  border: var(--linha);
+  border-radius: 8px;
+  background: white;
+  transform: rotate(6deg);
+  box-shadow: -7px 7px 0 #d7e4da;
+}
+.folha i { display: block; background: #b6c8be; height: 4px; margin-bottom: 10px }
+.folha i:first-child { width: 64%; background: var(--verde) }
+.folha svg { margin-left: auto; color: var(--verde) }
+.leitura li { display: flex; align-items: center; gap: 12px; margin: 16px auto; color: var(--cinza) }
+.leitura li span { width: 32px; height: 32px; border: 1px solid; border-radius: 50%; display: grid; place-items: center }
+.leitura [aria-current] { color: var(--verde); font-weight: bold }
+.leitura [aria-current] span, .feito { color: white; background: var(--verde) }
+@media (max-width: 819px) {
+  .apenas-desktop { display: none }
+}
+@media (min-width: 820px) {
+  .inicio { min-height: calc(100svh - 85px) }
+  .apresentacao { grid-template-columns: 1fr 1fr; gap: 5vw; text-align: left; padding: 64px 0 }
+  .carta { grid-column: 2; grid-row: 1; width: 100% }
+  .apresentacao h1 { font-size: clamp(34px, 3.45vw, 46px); line-height: 1.1; letter-spacing: -.04em }
+  .apresentacao p { font-size: 21px; margin: 20px 0 32px; max-width: 420px }
+  .apresentacao button { max-width: 370px; display: flex }
+  footer { flex-direction: row; justify-content: space-between; padding: 28px 0 }
+}

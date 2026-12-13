@@ -1,0 +1,94 @@
+* { box-sizing: border-box; min-width: 0 }
+body { overflow-wrap: anywhere }
+body:has(dialog[open]) { overflow: hidden }
+button, a, label:has(input[type="checkbox"]), .opcoes label { cursor: pointer; touch-action: manipulation }
+button:disabled { opacity: .72; cursor: wait }
+:focus-visible, .opcoes label:focus-within { outline: 3px solid var(--verde); outline-offset: 3px }
+h1:focus { outline: none }
+h1, h2 { font-weight: 700; line-height: 1.13; letter-spacing: -.025em }
+h1 { font-size: 30px; text-wrap: balance }
+h2 { font-size: 23px }
+svg { flex-shrink: 0; stroke-width: 1.8 }
+.largura { width: min(100% - 40px, 1064px); margin-inline: auto }
+header { border-bottom: var(--linha) }
+header .largura { min-height: 72px }
+.marca, .link, .botao, .icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  gap: 8px;
+}
+.marca { font-size: 20px; letter-spacing: -.7px }
+.link { min-height: 48px; font-size: 16px; color: var(--verde) }
+.link svg, footer svg { width: 20px; height: 20px }
+.link:hover { text-decoration: underline; text-underline-offset: 4px }
+.icone { min-width: 48px; min-height: 48px; border-radius: 50%; background: white }
+.botao {
+  border: 1.5px solid var(--verde);
+  background: var(--verde);
+  color: white;
+  padding: 12px;
+  min-height: 56px;
+  width: 100%;
+  border-radius: 12px;
+  text-align: center;
+  transition: background .15s ease;
+}
+.botao:hover { background: #214539 }
+.botao:active { transform: translateY(1px) }
+.secundario { color: var(--verde); background: transparent }
+.secundario:hover, .icone:hover, .opcoes label:hover { background: var(--color-suave) }
+.nota { font-size: 16px; font-weight: 400; color: var(--cinza) }
+dialog {
+  inset: auto 0 0;
+  margin: auto;
+  max-height: 92dvh;
+  width: min(520px, 100%);
+  max-width: 100%;
+  background: var(--color-papel);
+  color: inherit;
+  border-radius: 24px 24px 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+dialog::backdrop { background: #131f1abe }
+.opcoes { background: white; border-radius: var(--raio); overflow: hidden }
+.opcoes label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  padding-inline: 16px;
+  color: var(--verde);
+  font-weight: 700;
+  outline-offset: -4px !important;
+}
+.opcoes label + label { border-top: var(--linha) }
+.passos { counter-reset: etapa; margin: 20px 0 }
+.passos li { position: relative; padding-left: 44px; margin-bottom: 16px; min-height: 32px }
+.passos li:before {
+  counter-increment: etapa;
+  content: counter(etapa);
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-suave);
+  color: var(--verde);
+  font-weight: 700;
+}
+@media (min-width: 820px) {
+  dialog { inset: 0; border-radius: 24px }
+  header .largura { min-height: 84px }
+  .marca { font-size: 24px; gap: 12px }
+  .link { font-size: 18px }
+}
+@media (max-width: 370px) {
+  .marca { font-size: 17px }
+  .marca img { width: 28px }
+  header .link { font-size: 15px; gap: 4px }
+  .largura { width: calc(100% - 28px) }
+}
