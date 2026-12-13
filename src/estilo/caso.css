@@ -59,7 +59,7 @@ html { scroll-padding-bottom: 144px }
   .campos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px }
   .campos label:first-of-type, .campos label:last-of-type { grid-column: 1 / -1 }
   .botoes button { flex-direction: row; font-size: 18px; gap: 8px }
-  .previa { max-height: 64vh; overflow-y: auto; padding: 28px }
+  .previa { padding: 28px }
   .acoes { padding: 16px 24px }
 }
 @media (max-height: 480px) {
