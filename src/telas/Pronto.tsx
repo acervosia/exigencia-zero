@@ -25,12 +25,14 @@ export function Pronto({ caso, mudar }: Propriedades) {
       avisar('O PDF não ficou pronto. Tente de novo ou copie o texto.')
     } finally { baixarAgora(false) }
   }
-  return <main className="largura interna">
+  return <main className="largura interna documento">
     <h1>Seu documento está pronto</h1>
     <div className="colunas">
       <div>
         <p className="mb-4">Revise o texto e complete os campos entre colchetes antes de enviar.</p>
-        <article className="previa" tabIndex={0} aria-label="Prévia do documento">{caso.texto}</article>
+        <div className="mesa">
+          <article className="previa" tabIndex={0} aria-label="Prévia do documento">{caso.texto}</article>
+        </div>
       </div>
       <Protocolo caso={caso} mudar={mudar} />
     </div>

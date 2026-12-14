@@ -72,6 +72,7 @@ export async function outrosEstados(navegador: Browser, url: string, verificar: 
   await pagina.getByText('Enviar a carta do INSS').click()
   await pagina.getByLabel('Tirar foto').setInputFiles('public/icone-192.png')
   await pagina.getByText('Confira a carta').waitFor()
+  await pagina.screenshot({ path: 'entrega/prints/falha-leitura-390.png', fullPage: true })
   await pagina.getByText('Escolher outra carta').click()
   await pagina.getByLabel('Escolher PDF').setInputFiles('work/exemplo.pdf')
   await pagina.getByText('O que o INSS quer').waitFor()

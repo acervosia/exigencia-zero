@@ -5,14 +5,14 @@ import type { Propriedades } from '../dados/modelos'
 export function Resultado({ caso, mudar }: Propriedades) {
   const { carta, marcados } = caso
   const recurso = carta.tipo === 'negativa'
-  return <main className="largura interna">
+  return <main className="largura interna resultado">
     <div className="titulo">
-      <h1>{recurso ? 'Por que o INSS negou' : 'O que o INSS quer'}</h1>
       <span className="tipo">{recurso ? 'Negativa' : 'Exigência'}</span>
+      <h1>{recurso ? 'Por que o INSS negou' : 'O que o INSS quer'}</h1>
     </div>
     <div className="colunas">
       <div>
-        <p>{carta.resumoSimples}</p>
+        <p className="resumo">{carta.resumoSimples}</p>
         {recurso && <p className="mt-3">Você pode recorrer de graça pelo Meu INSS, sem advogado.</p>}
         {carta.avisos.map((aviso, i) => <p className="nota mt-2" key={i}>{aviso}</p>)}
         <Prazo caso={caso} mudar={mudar} />

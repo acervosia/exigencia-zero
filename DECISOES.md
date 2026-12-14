@@ -27,3 +27,10 @@
 ## Publicação de 14/12/2026
 
 A prévia usa o domínio público da Vercel com pedido de não indexação. Envio manual do app, sem referências locais, documentos de teste ou segredos. Os campos têm contraste reforçado e espaço para o foco do teclado. Não houve configuração de IA paga ou cobrança.
+
+## Redesign de 14/12/2026
+
+- Papel branco, cobalto como cor de ação e coral nos detalhes e alertas. A carta com dobra e marcação é a peça visual do app e inspira o novo ícone instalável.
+- Manrope nos títulos e Atkinson Hyperlegible nos textos e campos para favorecer a leitura. As telas usam listas com divisórias, ações grandes e foco de teclado visível.
+- O computador recebe composições assimétricas. O celular mantém a ordem natural do fluxo. O resultado separa resumo, prazo e lista. A última tela usa uma base azul clara para a prévia.
+- O redesenho reutiliza a lógica, as etapas e a navegação existentes. As capturas da Vercel registram a versão anterior.

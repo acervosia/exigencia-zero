@@ -36,7 +36,7 @@ export function Confirmar({ caso, mudar, ocupado, ocupar }: Propriedades & {
     } finally { ocupar(false) }
   }
 
-  return <main className="largura interna">
+  return <main className="largura interna confirmar">
     <h1>Confirme e libere</h1>
     <div className="colunas">
       <fieldset className="campos" disabled={ocupado}>

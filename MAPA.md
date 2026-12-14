@@ -37,7 +37,7 @@
 - src/componentes/ — partes compartilhadas e blocos das telas.
 - src/componentes/Topo.tsx — ajuda, voltar e apagar.
 - src/componentes/Janela.tsx — folha inferior ou janela.
-- src/componentes/Carta.tsx — desenho do envelope.
+- src/componentes/Carta.tsx — carta vetorial com dobra e trecho marcado.
 - src/componentes/Prazo.tsx — data e estimativa.
 - src/componentes/Protocolo.tsx — instruções, anexos e pesquisa final.
 - src/telas/ — as cinco etapas.
@@ -70,17 +70,20 @@
 - testes/funcoes.test.ts — funções com provedor simulado.
 - testes/navegador.ts — fluxo, persistência, exportação e capturas.
 - testes/estados.ts — armazenamento, erros, recuperação e negativa.
-- entrega/prints/ — pares de capturas em 390 e 1280 px.
+- entrega/prints/ — capturas atuais em 320, 390 e 1280 px e histórico da Vercel.
 - 1-inicio — entrada e envio.
 - 2-leitura — progresso.
 - 3-resultado — prazo e documentos.
 - 4-confirmar — dados e liberação.
 - 5-documento — prévia e instruções.
-- armazenamento — aviso de falha e opção de limpeza em 390 e 1280 px.
+- envio — folha de escolha do arquivo nas três larguras.
+- armazenamento — aviso de falha e opção de limpeza nas três larguras.
+- falha-leitura-390.png — erro de leitura e ação para escolher outra carta.
 
 ## Referências
 
 - referencias/ADAPTACAO.md — decisões por tela e comparação final.
+- referencias/visual-mobbin.webp — referência local de identidade visual, ignorada pelo Git.
 
 - [01-enviar-whatsapp-escolher-documento.webp](referencias/01-enviar-whatsapp-escolher-documento.webp) — Escolher o documento.
 - [02-analisando-docusign.webp](referencias/02-analisando-docusign.webp) — Progresso da análise.

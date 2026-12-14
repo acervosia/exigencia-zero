@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Check, FileQuestion, ScanLine } from 'lucide-react'
+import { Check, FileQuestion } from 'lucide-react'
+import { Carta } from '../componentes/Carta'
 import { analisar } from '../servicos/api'
 import type { Caso } from '../dados/modelos'
 
@@ -18,12 +19,12 @@ export function Leitura({ tarefa, finalizar, tentar }: {
     return () => { ativa = false; tempos.forEach(clearTimeout) }
   }, [tarefa, finalizar])
   return <main className="leitura largura">
-    {erro ? <section role="alert">
-      <FileQuestion size={52} className="mx-auto text-musgo" />
+    <Carta />
+    {erro ? <section role="alert" className="leitura-erro">
+      <span className="sinal-erro"><FileQuestion size={28} /></span>
       <h1>Confira a carta</h1><p>{erro}</p>
       <button className="botao mt-6" onClick={tentar}>Escolher outra carta</button>
     </section> : <section>
-      <div className="folha"><i /><i /><i /><i /><ScanLine size={46} /></div>
       <h1>Lendo sua carta</h1>
       <ol aria-live="polite">{passos.map((p, i) =>
         <li key={p} aria-current={i === passo ? 'step' : undefined}>

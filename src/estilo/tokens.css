@@ -1,34 +1,34 @@
 @import "tailwindcss";
 @import "@fontsource/atkinson-hyperlegible/latin-400.css";
 @import "@fontsource/atkinson-hyperlegible/latin-700.css";
+@import "@fontsource-variable/manrope/wght.css";
 
 @theme {
   --font-sans: "Atkinson Hyperlegible", sans-serif;
-  --color-papel: #f7f5f0;
-  --color-tinta: #1c1b19;
-  --color-musgo: #2f5d50;
-  --color-prazo: #b45309;
-  --color-vencido: #a32525;
-  --color-suave: #e3ede6;
-  --color-secundario: #545750;
-  --color-linha: #d8d8ce;
-  --radius-padrao: 16px;
+  --color-papel: #ffffff;
+  --color-tinta: #14224b;
+  --color-cobalto: #244cd1;
+  --color-prazo: #823b13;
+  --color-vencido: #8d312e;
+  --color-suave: #eef2ff;
+  --color-secundario: #465271;
+  --color-linha: #d6deef;
   --spacing-toque: 48px;
 }
 :root {
-  font: 18px/1.42 var(--font-sans);
+  font: 18px/1.5 var(--font-sans);
   background: var(--color-papel);
   color: var(--color-tinta);
-  --raio: 16px;
-  --verde: var(--color-musgo);
+  --titulo: "Manrope Variable", var(--font-sans);
+  --azul: var(--color-cobalto);
+  --azul-escuro: #1937a0;
+  --coral: #ff917e;
   --linha: 1px solid var(--color-linha);
   --cinza: var(--color-secundario);
 }
-
-/* Leitura e navegação em telas pequenas */
-input::placeholder, textarea::placeholder { color: #59645f; opacity: 1; }
-:where(button, a, input, textarea, select, summary) { scroll-margin-block: 16px; }
+input::placeholder, textarea::placeholder { color: var(--cinza); opacity: 1 }
+:where(button, a, input, textarea, select, summary) { scroll-margin-block: 16px }
 @media (max-width: 600px) {
-  body :is(input:not([type=checkbox],[type=radio]), textarea, select) { font-size: max(1rem, 16px); }
-  h1, h2, legend { overflow-wrap: anywhere; }
+  body :is(input:not([type=checkbox],[type=radio]), textarea, select) { font-size: max(1rem, 16px) }
+  h1, h2, legend { overflow-wrap: anywhere }
 }

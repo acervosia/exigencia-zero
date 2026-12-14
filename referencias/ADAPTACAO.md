@@ -47,3 +47,17 @@ Comparamos os cinco originais com as telas de 390 e 1280 px e com a folha de esc
 - Resultado preserva o destaque do prazo, itens marcáveis e ação inferior. A confirmação usa os mesmos grupos.
 - Documento mantém papel e ações inferiores. O texto pode ser lido sem ampliar.
 - A marca, o envelope, a fonte e a paleta distinguem o app das referências. Sem rolagem horizontal ou cortes nos dez prints.
+
+## Identidade visual · 14/12/2026
+
+A [tela de digitalização do Dropbox no Mobbin](https://mobbin.com/screens/ce4cba16-f900-4485-848e-b7a29e7ff488?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) orientou a relação entre ilustração, explicação e ação de envio. O arquivo de referência fica disponível localmente em `visual-mobbin.webp`.
+
+| Tela | Aplicação |
+|---|---|
+| Início | Título, carta ilustrada e ação de envio. No computador, texto e ação ficam ao lado da carta. |
+| Leitura | A carta acompanha a lista de etapas. O erro ganha um sinal coral e uma ação de nova tentativa. |
+| Resultado | Prazo destacado por uma faixa lateral. Documentos seguem em uma lista única. |
+| Confirmação | Campos em uma área de leitura e resumo de pagamento separado pela cor. |
+| Documento | Papel branco sobre fundo azul claro, instruções próximas e ações fixas na base. |
+
+A carta com dobra e trecho marcado, o ícone, a composição e a tipografia são próprios do Exigência Zero. A referência anterior segue registrada como histórico do MVP.

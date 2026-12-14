@@ -2,71 +2,81 @@
 body { overflow-wrap: anywhere }
 body:has(dialog[open]) { overflow: hidden }
 button, a, label:has(input[type="checkbox"]), .opcoes label { cursor: pointer; touch-action: manipulation }
-button:disabled { opacity: .72; cursor: wait }
-:focus-visible, .opcoes label:focus-within { outline: 3px solid var(--verde); outline-offset: 3px }
+button:disabled { opacity: .76; cursor: wait }
+:focus-visible, .opcoes label:focus-within { outline: 3px solid var(--azul); outline-offset: 3px }
 h1:focus { outline: none }
-h1, h2 { font-weight: 700; line-height: 1.13; letter-spacing: -.025em }
-h1 { font-size: 30px; text-wrap: balance }
-h2 { font-size: 23px }
-svg { flex-shrink: 0; stroke-width: 1.8 }
-.largura { width: min(100% - 40px, 1064px); margin-inline: auto }
+h1, h2 {
+  font-family: var(--titulo);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+h1 { font-size: clamp(1.85rem, 5vw, 3rem); text-wrap: balance }
+h2 { font-size: clamp(1.18rem, 2vw, 1.42rem) }
+svg { flex-shrink: 0; stroke-width: 1.9 }
+.largura { width: min(100% - 36px, 1160px); margin-inline: auto }
 header { border-bottom: var(--linha) }
-header .largura { min-height: 72px }
+header .largura { min-height: 69px; gap: 6px }
 .marca, .link, .botao, .icone {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  gap: 8px;
+  gap: 9px;
 }
-.marca img { border-radius: 9px }
-.marca { font-size: 20px; letter-spacing: -.7px }
-.link { min-height: 48px; font-size: 16px; color: var(--verde) }
+.marca { font: 800 19px/1.15 var(--titulo); letter-spacing: -.055em }
+.marca img { border-radius: 7px; flex: none }
+.link { min-height: 48px; font-size: 17px; color: var(--azul-escuro) }
 .link svg, footer svg { width: 20px; height: 20px }
 .link:hover { text-decoration: underline; text-underline-offset: 4px }
-.icone { min-width: 48px; min-height: 48px; border-radius: 50%; background: white }
+header .link { padding-inline: 8px }
+header .link:last-child { border: var(--linha); border-radius: 6px }
+header .link:hover { background: var(--color-suave); text-decoration: none }
+.icone { min-width: 48px; min-height: 48px; border-radius: 6px; background: var(--color-suave); color: var(--azul-escuro) }
 .botao {
-  border: 1.5px solid var(--verde);
-  background: var(--verde);
+  border: 1px solid var(--azul);
+  background: var(--azul);
   color: white;
-  padding: 12px;
+  padding: 12px 14px;
   min-height: 56px;
   width: 100%;
-  border-radius: 12px;
+  border-radius: 5px;
   text-align: center;
-  transition: background .15s ease;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
 }
-.botao:hover { background: #214539 }
+.botao:hover { background: var(--azul-escuro) }
 .botao:active { transform: translateY(1px) }
-.secundario { color: var(--verde); background: transparent }
-.secundario:hover, .icone:hover, .opcoes label:hover { background: var(--color-suave) }
+.secundario { color: var(--azul-escuro); background: white; border-color: #8b9dd3 }
+.secundario:hover, .icone:hover { background: #dfe7ff }
 .nota { font-size: 16px; font-weight: 400; color: var(--cinza) }
 dialog {
   inset: auto 0 0;
   margin: auto;
   max-height: 92dvh;
-  width: min(520px, 100%);
+  width: min(560px, 100%);
   max-width: 100%;
-  background: var(--color-papel);
+  background: white;
   color: inherit;
-  border-radius: 24px 24px 0 0;
+  border-top: 6px solid var(--azul);
+  border-radius: 10px 10px 0 0;
   padding-bottom: env(safe-area-inset-bottom);
 }
-dialog::backdrop { background: #131f1abe }
-.opcoes { background: white; border-radius: var(--raio); overflow: hidden }
+dialog::backdrop { background: #101f4db3 }
+.opcoes { border-block: var(--linha) }
 .opcoes label {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  min-height: 64px;
-  padding-inline: 16px;
-  color: var(--verde);
+  gap: 14px;
+  min-height: 60px;
+  padding-inline: 12px;
+  color: var(--azul-escuro);
   font-weight: 700;
-  outline-offset: -4px !important;
+  outline-offset: -3px !important;
 }
+.opcoes label:hover, .opcoes label:focus-within { background: var(--color-suave) }
 .opcoes label + label { border-top: var(--linha) }
 .passos { counter-reset: etapa; margin: 20px 0 }
-.passos li { position: relative; padding-left: 44px; margin-bottom: 16px; min-height: 32px }
+.passos li { position: relative; padding-left: 46px; margin-bottom: 15px; min-height: 34px }
 .passos li:before {
   counter-increment: etapa;
   content: counter(etapa);
@@ -76,21 +86,29 @@ dialog::backdrop { background: #131f1abe }
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: 4px;
   background: var(--color-suave);
-  color: var(--verde);
+  color: var(--azul-escuro);
   font-weight: 700;
 }
 @media (min-width: 820px) {
-  dialog { inset: 0; border-radius: 24px }
-  header .largura { min-height: 84px }
-  .marca { font-size: 24px; gap: 12px }
-  .link { font-size: 18px }
+  dialog { inset: 0; border-radius: 10px }
+  header .largura { min-height: 80px }
+  .marca { font-size: 24px; gap: 11px }
+  header .link { padding-inline: 14px; font-size: 18px }
 }
-@media (max-width: 410px) { .marca:has(+ .link .lucide-rotate-ccw) { font-size: 17px; gap: 4px } }
+@media (min-width: 371px) and (max-width: 430px) {
+  header .marca:has(+ .link .lucide-rotate-ccw) { font-size: 17px; gap: 6px; white-space: nowrap }
+  header .marca + .link:has(.lucide-rotate-ccw) { white-space: nowrap }
+}
 @media (max-width: 370px) {
-  .marca { font-size: 17px }
-  .marca img { width: 28px }
-  header .link { font-size: 15px; gap: 4px }
+  .marca { font-size: 15px; gap: 5px; white-space: nowrap }
+  .marca img { width: 28px; height: 28px }
+  header .link { font-size: 15px; gap: 4px; padding-inline: 5px; white-space: nowrap }
+  header .link svg { width: 17px }
   .largura { width: calc(100% - 28px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .botao { transition: none }
+  .botao:active { transform: none }
 }

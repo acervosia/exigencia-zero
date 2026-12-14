@@ -1,33 +1,35 @@
 export function Carta() {
-  return <svg viewBox="0 0 430 340" aria-hidden="true" className="carta">
-    <ellipse cx="215" cy="311" rx="157" ry="10" fill="#e6e4d9" />
-    <g fill="none" stroke="#527b69" strokeWidth="2.6" strokeLinecap="round">
-      <path d="M49 116l-12 -8m32 -9 -5 -14m-23 54 -18 1m347 67 15 -9m-10 28 20 2" />
-      <path d="M95 276C42 266 6 213 38 193c27-17 32 20 8 21-33 1-27-54 11-50"
-        strokeDasharray="5 8" strokeWidth="2" />
-    </g>
-    <g transform="rotate(-7 215 169)" strokeLinejoin="round" strokeLinecap="round">
-      <path d="M73 139 198 37q16-12 32 0l127 102v143H73Z" fill="#42715f" stroke="#234c40" strokeWidth="3" />
-      <path d="M79 144 203 48q11-9 23 0l124 96" stroke="#8aac96" fill="none" strokeWidth="2" />
-      <g transform="rotate(12 215 164)">
-        <path d="M118 44h163l33 34v186H118Z" fill="#e8e7d9" stroke="#234c40" strokeWidth="2.5" />
-        <path d="M110 37h163l33 33v191H110Z" fill="#fffef9" stroke="#234c40" strokeWidth="2.5" />
-        <path d="M273 38v32h32" fill="#d5e3d6" stroke="#234c40" strokeWidth="2.5" />
-        <path d="M138 80h62" stroke="#2f5d50" strokeWidth="9" />
-        <path d="M138 107h139m-139 20h115m-115 20h139m-139 20h78" stroke="#a6b7a9" strokeWidth="6" />
+  return <div className="carta" aria-hidden="true">
+    <svg viewBox="0 0 540 420" fill="none" focusable="false">
+      <defs>
+        <pattern id="trama-carta" width="10" height="10" patternUnits="userSpaceOnUse">
+          <path d="M0 10 10 0" stroke="#b2c4ff" strokeWidth="1" opacity=".52" />
+        </pattern>
+      </defs>
+      <path d="M0 312h540M0 87h540M101 0v420m348-420v420" stroke="#6d8aef" opacity=".52" />
+      <path d="M15 38h39m-18-19v38M482 382h39m-18-19v38" stroke="#c7d3ff" strokeWidth="1.5" />
+      <path d="M44 243a101 101 0 0 1 101-101v101Z" fill="url(#trama-carta)" />
+      <path d="M418 280h90v90h-90z" fill="#ff917e" />
+      <path d="M407 268h89v91h-89z" stroke="#14224b" strokeWidth="1.5" />
+      <g transform="rotate(-13 248 218)">
+        <path d="M129 100h212v253H129z" fill="#a7baff" stroke="#192d85" strokeWidth="2" />
+        <path d="M146 121h173M146 331h173" stroke="#4868da" strokeWidth="2" />
+        <path d="M169 107v239m134-239v239" stroke="#7591f5" />
       </g>
-      <path d="M73 139 215 233 357 139v140q0 12-12 12H85q-12 0-12-12Z" fill="#b5ceba" stroke="#234c40" strokeWidth="3" />
-      <path d="M77 285 199 198q16-11 32 0l122 87q-3 6-10 6H87q-7 0-10-6Z" fill="#d6e4d6" stroke="#234c40" strokeWidth="3" />
-      <path d="M90 284 202 205q13-10 26 0l111 79" fill="none" stroke="#fbf9ef" strokeWidth="3" />
-      <circle cx="215" cy="213" r="38" fill="#2f5d50" stroke="#234c40" strokeWidth="2" />
-      <circle cx="215" cy="213" r="31" stroke="#aecdb6" strokeWidth="1.5" fill="none" />
-      <path d="m199 212 11 11 21-22" fill="none" stroke="#fffef9" strokeWidth="6" />
-    </g>
-    <g stroke="#527b69" fill="none" strokeWidth="2.5" strokeLinecap="round" transform="rotate(13 349 80)">
-      <circle cx="350" cy="76" r="32" strokeDasharray="118 13 54 16" />
-      <circle cx="350" cy="76" r="25" />
-      <path d="M343 64v24m14-24v24m-22-12h30" opacity=".4"/>
-      <path d="M353 70q14-10 28-2t29-1m-57 12q14-10 28-2t29-1m-57 12q14-10 28-2t29-1" />
-    </g>
-  </svg>
+      <g transform="rotate(11 274 212)">
+        <path d="M182 56h165l51 51v265H182z" fill="#112679" opacity=".76" transform="translate(10 12)" />
+        <path d="M182 56h165l51 51v265H182z" fill="#fffeff" stroke="#152965" strokeWidth="2" />
+        <path d="M347 56v51h51" fill="#dce5ff" stroke="#152965" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M210 91h78" stroke="#244cd1" strokeWidth="8" strokeLinecap="square" />
+        <path d="M210 126h155m-155 18h125m-125 18h150" stroke="#7485af" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M203 195h169v45H203z" fill="#ffb4a6" />
+        <path d="M214 208h145m-145 17h110" stroke="#542850" strokeWidth="4" strokeLinecap="round" />
+        <path d="M210 261h153m-153 19h134m-134 18h149m-149 18h95" stroke="#7485af" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M210 345h53" stroke="#244cd1" strokeWidth="3.5" />
+      </g>
+      <path d="M73 318h49v44H73z" fill="#1b3ba9" stroke="#adc2ff" strokeWidth="1.5" />
+      <path d="M85 333v-5h6m14 0h6v5m0 13v5h-6m-14 0h-6v-5m7-6h12" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+      <path d="M434 127c19-4 31-16 38-32m-24 0 25-4 3 25" stroke="#ffb4a6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  </div>
 }

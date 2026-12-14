@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Camera, FileText, Images, LockKeyhole, Upload } from 'lucide-react'
+import { ArrowRight, Camera, FileText, Images, LockKeyhole, Upload } from 'lucide-react'
 import { Carta } from '../componentes/Carta'
 import { Janela } from '../componentes/Janela'
 import { PRECO } from '../config'
@@ -14,13 +14,17 @@ export function Inicio({ enviar, escolher }: { enviar: (arquivos?: File[]) => vo
   const [aberto, abrir] = useState(escolher)
   return <main className="largura inicio">
     <div className="apresentacao">
+      <div className="conteudo-inicio">
+        <div className="chamada">
+          <h1>Entenda a carta do INSS e <span>responda você mesmo.</span></h1>
+          <p>Veja o que foi pedido, o prazo e quais documentos separar. A explicação é grátis.</p>
+        </div>
+        <div className="enviar">
+          <button className="botao" onClick={() => abrir(true)}><Upload />Enviar a carta do INSS</button>
+          <button className="link" onClick={() => enviar()}>Testar com uma carta de exemplo<ArrowRight /></button>
+        </div>
+      </div>
       <Carta />
-      <section>
-        <h1>Entenda a carta do INSS <br className="apenas-desktop" />e <span>responda você mesmo.</span></h1>
-        <p>Veja o que foi pedido, o prazo e quais documentos separar. A explicação é grátis.</p>
-        <button className="botao" onClick={() => abrir(true)}><Upload />Enviar a carta do INSS</button>
-        <button className="link w-full" onClick={() => enviar()}>Testar com uma carta de exemplo</button>
-      </section>
     </div>
     <footer>
       <span className="flex gap-2 items-center"><LockKeyhole />Não guardamos sua carta no servidor.</span>
@@ -30,7 +34,7 @@ export function Inicio({ enviar, escolher }: { enviar: (arquivos?: File[]) => vo
       <p className="mt-2 mb-4">Escolha até 5 fotos ou um PDF de até 3 MB. Mostre a página inteira.</p>
       <div className="opcoes">
         {opcoes.map(({ titulo, icone: Icone, tipo }, i) => <label key={titulo}>
-          {titulo}<Icone />
+          <Icone />{titulo}
           <input type="file" className="sr-only" aria-label={titulo} accept={tipo}
             capture={i === 0 ? 'environment' : undefined} multiple={i === 1}
             onChange={e => { if (e.target.files?.length) enviar(Array.from(e.target.files)) }} />

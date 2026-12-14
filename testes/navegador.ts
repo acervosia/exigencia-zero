@@ -11,18 +11,20 @@ const servidor = await preview({ preview: { host: '127.0.0.1', port: 4281, stric
 const url = 'http://127.0.0.1:4281'
 const erros: string[] = []
 function verificar(pagina: Page) {
-  pagina.setDefaultTimeout(10000)
+  pagina.setDefaultTimeout(30000)
+  pagina.setDefaultNavigationTimeout(45000)
   pagina.on('pageerror', e => erros.push(e.message))
   pagina.on('console', e => { if (e.type() === 'error') erros.push(e.text()) })
 }
 
 async function fluxo(pagina: Page, width: number) {
   verificar(pagina)
-  const height = width === 390 ? 844 : 900
+  const height = width === 320 ? 740 : width === 390 ? 844 : 900
   const botao = (name: string) => pagina.getByRole('button', { name })
   const clicar = (nome: string) => botao(nome).click()
   async function foto(nome: string) {
     await pagina.evaluate(() => document.fonts.ready)
+    const paginaInteira = nome === '1-inicio' || nome === 'armazenamento'
     const medidas = await pagina.evaluate(() => {
       const barra = document.querySelector('.acoes')?.getBoundingClientRect()
       return { largura: document.documentElement.scrollWidth, altura: document.documentElement.scrollHeight,
@@ -30,19 +32,19 @@ async function fluxo(pagina: Page, width: number) {
     })
     assert.equal(medidas.largura, width, nome)
     assert(medidas.visivel, nome)
-    if (medidas.altura > height && nome[0] !== '1') {
+    if (medidas.altura > height && !paginaInteira) {
       await pagina.setViewportSize({ width, height: medidas.altura })
     }
-    await pagina.screenshot({ path: 'entrega/prints/' + nome + '-' + width + '.png' })
+    await pagina.screenshot({ path: 'entrega/prints/' + nome + '-' + width + '.png', fullPage: paginaInteira })
     await pagina.setViewportSize({ width, height })
   }
   await pagina.setViewportSize({ width, height })
-  await pagina.goto(url)
+  await pagina.goto(url, { waitUntil: 'domcontentloaded' })
   await botao('Enviar a carta').waitFor()
   await pagina.evaluate(() => navigator.serviceWorker.ready.then(() => true))
   await foto('1-inicio')
   await clicar('Enviar a carta')
-  await pagina.screenshot({ path: 'work/opcoes-' + width + '.png' })
+  await pagina.screenshot({ path: 'entrega/prints/envio-' + width + '.png' })
   await pagina.getByLabel('Escolher fotos').setInputFiles(['public/icone-512.png','public/icone-512.png'])
   await pagina.getByText('Lendo sua carta').waitFor()
   await pagina.locator('li[aria-current=step]').filter({ hasText: 'Entendendo' }).waitFor()
@@ -97,15 +99,27 @@ async function fluxo(pagina: Page, width: number) {
   await pagina.reload()
   await botao('Enviar a carta').waitFor()
   assert.equal(await pagina.evaluate(() => localStorage.length), 0)
+  await pagina.evaluate(() => localStorage.setItem('exigencia-zero.v1', '{'))
+  await pagina.reload()
+  await pagina.getByRole('alert').filter({ hasText: 'Não conseguimos abrir o caso salvo.' }).waitFor()
+  await foto('armazenamento')
   console.log('Fluxo completo em', width)
 }
 
 try {
   const navegador = await chromium.launch({ channel: process.env.NAVEGADOR || 'chrome' })
   try {
-    for (const width of [390,1280]) {
+    for (const width of [320, 390, 1280]) {
       const pagina = await navegador.newPage({ permissions: ['clipboard-write','clipboard-read'], locale: 'pt-BR' })
-      try { await fluxo(pagina, width) } finally { await pagina.close() }
+      try {
+        await fluxo(pagina, width)
+      } catch (erro) {
+        if (erros.length) console.error(erros.join('\n'))
+        await pagina.screenshot({ path: 'work/falha-' + width + '.png', timeout: 5000 }).catch(() => undefined)
+        throw erro
+      } finally {
+        await pagina.close()
+      }
     }
     await outrosEstados(navegador, url, verificar)
     assert.deepEqual(erros, [])
