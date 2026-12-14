@@ -1,11 +1,14 @@
 import { casoAtual, type Caso } from './modelos'
 const chave = 'exigencia-zero.v1'
 
-export function recuperar(): Caso | null {
+export function recuperar(): { caso: Caso | null, falha: boolean } {
   try {
     const registro = localStorage.getItem(chave)
-    return registro ? casoAtual.parse(JSON.parse(registro)) : null
-  } catch { return null }
+    const caso = registro === null ? null : casoAtual.parse(JSON.parse(registro))
+    return { caso, falha: false }
+  } catch {
+    return { caso: null, falha: true }
+  }
 }
 
 export function salvar(caso: Caso | null) {

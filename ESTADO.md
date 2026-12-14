@@ -6,6 +6,7 @@
 - Aplicativo instalável, caso atual no aparelho, retomada sem internet e limpeza.
 - Build, 8 testes e fluxo no Chrome em 390 e 1280 px. Dez capturas em entrega/prints/.
 - Conferidos os caminhos de exigência, negativa, erros, nova tentativa e reabertura.
+- Se o caso salvo não abrir, o app preserva o registro e avisa. A limpeza exige confirmação.
 
 ## Simulações
 - `// MOCK:` CNIS e minuta sem chave, Pix, confirmação, número de atendimento e métricas.

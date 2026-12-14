@@ -69,13 +69,14 @@
 - testes/regras.test.ts — prazos, modelos e anexos.
 - testes/funcoes.test.ts — funções com provedor simulado.
 - testes/navegador.ts — fluxo, persistência, exportação e capturas.
-- testes/estados.ts — erros, recuperação e negativa.
+- testes/estados.ts — armazenamento, erros, recuperação e negativa.
 - entrega/prints/ — pares de capturas em 390 e 1280 px.
 - 1-inicio — entrada e envio.
 - 2-leitura — progresso.
 - 3-resultado — prazo e documentos.
 - 4-confirmar — dados e liberação.
 - 5-documento — prévia e instruções.
+- armazenamento — aviso de falha e opção de limpeza em 390 e 1280 px.
 
 ## Referências
 

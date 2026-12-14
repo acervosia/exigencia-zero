@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Janela } from './componentes/Janela'
 import { Topo } from './componentes/Topo'
 import { recuperar, salvar, contar } from './dados/armazenamento'
 import type { Caso } from './dados/modelos'
@@ -15,14 +16,19 @@ import './estilo/entrada.css'
 import './estilo/caso.css'
 
 function Aplicativo() {
-  const [caso, atualizar] = useState(recuperar)
+  const [inicial] = useState(recuperar)
+  const [caso, atualizar] = useState(inicial.caso)
+  const [protegido, proteger] = useState(inicial.falha)
+  const [confirmandoLimpeza, confirmarLimpeza] = useState(false)
   const [tarefa, processar] = useState<Promise<Caso> | null>(null)
   const [escolher, abrir] = useState(false)
   const [falha, informar] = useState(false)
   const [ocupado, ocupar] = useState(false)
   const etapa = caso?.etapa ?? (tarefa ? 'leitura' : 'inicio')
 
-  useEffect(() => { informar(!salvar(caso)) }, [caso])
+  useEffect(() => {
+    if (caso && caso !== inicial.caso && !protegido) informar(!salvar(caso))
+  }, [caso, inicial.caso, protegido])
   useEffect(() => {
     window.scrollTo(0, 0)
     const titulo = document.querySelector('h1')
@@ -50,6 +56,14 @@ function Aplicativo() {
     processar(null)
     atualizar(null)
   }
+  function apagarCaso() {
+    const apagou = salvar(null)
+    informar(!apagou)
+    if (apagou) {
+      proteger(false)
+      reiniciar()
+    }
+  }
   function mudar(campos: Partial<Caso>) {
     atualizar(anterior => anterior ? { ...anterior, ...campos } : null)
   }
@@ -61,9 +75,18 @@ function Aplicativo() {
 
   return <>
     <div inert={ocupado}>
-      <Topo inicio={etapa === 'inicio'} resultado={etapa === 'resultado'} voltar={voltar} reiniciar={() => reiniciar()} />
+      <Topo inicio={etapa === 'inicio'} resultado={etapa === 'resultado'} voltar={voltar} reiniciar={apagarCaso} />
     </div>
-    {falha && <p role="alert" className="aviso">Não conseguimos acessar os dados salvos. Confira o armazenamento do navegador.</p>}
+    {protegido && <div className="aviso" inert={ocupado}>
+      <p role="alert">Não conseguimos abrir o caso salvo. Novos casos ficam só nesta sessão até você apagar o caso salvo.</p>
+      <button className="link underline" onClick={() => confirmarLimpeza(true)}>Apagar caso salvo</button>
+    </div>}
+    {confirmandoLimpeza && <Janela titulo="Apagar caso salvo?" fechar={() => confirmarLimpeza(false)}>
+      <p className="my-4">Vamos apagar o caso deste aparelho e voltar ao início.</p>
+      <button className="botao" onClick={() => { confirmarLimpeza(false); apagarCaso() }}>Apagar e recomeçar</button>
+      <button className="link w-full mt-2" onClick={() => confirmarLimpeza(false)}>Cancelar</button>
+    </Janela>}
+    {falha && <p role="alert" className="aviso">Não conseguimos atualizar o caso salvo. Confira o armazenamento do navegador.</p>}
     {caso?.exemplo && <p className="aviso">Exemplo fictício. Não use estes dados para enviar ao INSS.</p>}
     {etapa === 'inicio' && <Inicio enviar={enviar} escolher={escolher} />}
     {tarefa && <Leitura tarefa={tarefa} finalizar={finalizar} tentar={() => reiniciar(true)} />}

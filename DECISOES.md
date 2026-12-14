@@ -19,3 +19,7 @@
 - O caso fica no navegador, sem guardar os arquivos originais. O cache contém somente arquivos públicos do aplicativo. A liberação é demonstrativa e o compartilhamento pede confirmação.
 - O teste usa Chrome local com Playwright, inclusive sem conexão. O navegador embutido estava indisponível. Os prints aumentam a altura para enquadrar páginas longas sem mudar a largura. O arquivo de dependências é gerado pelo npm.
 - Para preservar a privacidade do autor da preparação local, os commits públicos mantêm a ordem e os arquivos, com identificação genérica do repositório e e-mail protegido. O GitHub mantém o histórico público anterior. A main local mantém os commits originais e avança por fast-forward. As árvores devem ser iguais, embora os identificadores sejam diferentes.
+
+## Revisão do armazenamento
+
+- Se a leitura ou validação falhar, o app preserva o registro original e mantém novos casos só na sessão. A limpeza explícita libera a gravação no aparelho. Abrir o app ou voltar durante a leitura da carta não altera o armazenamento.
