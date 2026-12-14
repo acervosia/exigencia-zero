@@ -1,10 +1,10 @@
 # Exigência Zero — estado
 
-## Pronto
+## MVP concluído em 13/12/2026
 - Cinco telas, foto/câmera/PDF, análise e redação no servidor com validação.
 - Prazo estimado, lista de documentos, revisão, cópia, PDF e links do WhatsApp e Meu INSS.
 - Aplicativo instalável, caso atual no aparelho, retomada sem internet e limpeza.
-- Build, 8 testes e fluxo no Chrome em 390 e 1280 px. Dez capturas em entrega/prints/.
+- Build, 8 testes e fluxo no Chrome em 390 e 1280 px. 12 capturas em entrega/prints/, incluindo a falha de leitura.
 - Conferidos os caminhos de exigência, negativa, erros, nova tentativa e reabertura.
 - Se o caso salvo não abrir, o app preserva o registro e avisa. A limpeza exige confirmação.
 
