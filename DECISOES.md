@@ -23,3 +23,7 @@
 ## Revisão do armazenamento
 
 - Se a leitura ou validação falhar, o app preserva o registro original e mantém novos casos só na sessão. A limpeza explícita libera a gravação no aparelho. Abrir o app ou voltar durante a leitura da carta não altera o armazenamento.
+
+## Publicação de 14/12/2026
+
+A prévia usa o domínio público da Vercel com pedido de não indexação. Envio manual do app, sem referências locais, documentos de teste ou segredos. Os campos têm contraste reforçado e espaço para o foco do teclado. Não houve configuração de IA paga ou cobrança.

@@ -87,3 +87,5 @@
 - [03-resultado-turo-proximos-passos.webp](referencias/03-resultado-turo-proximos-passos.webp) — Resultado e próximos passos.
 - [03b-resultado-starling-o-que-precisa.webp](referencias/03b-resultado-starling-o-que-precisa.webp) — Lista do que falta.
 - [04-documento-pronto-docusign-preview.webp](referencias/04-documento-pronto-docusign-preview.webp) — Prévia do documento.
+
+- entrega/prints/vercel-390.png e vercel-1280.png — entrada publicada no celular e no computador.

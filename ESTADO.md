@@ -12,9 +12,12 @@
 - `// MOCK:` CNIS e minuta sem chave, Pix, confirmação, número de atendimento e métricas.
 
 ## Limites
-- Sem deploy, testes com chave real, instalação física no Android ou envio externo.
+- Sem testes com chave real, instalação física no Android ou envio externo.
 - Sem cobrança e protocolo oficiais. Revisar privacidade, regras e limites antes do piloto.
 - Históricos local e público distintos por privacidade. Ver DECISOES.md antes de publicar alterações.
 
 ## Próxima tarefa
 - Testar com chave privada em ambiente protegido e cartas fictícias. Depois, seguir PROXIMOS-PASSOS.md.
+
+## Vercel · 14/12/2026
+- [Versão publicada](https://exigencia-zero.vercel.app). Entrada em 320, 390 e 1280 px e reabertura offline verificadas. IA sem chave real.
